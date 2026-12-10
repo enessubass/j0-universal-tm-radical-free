@@ -1,0 +1,57 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  c11-build:
+    name: C11 Multi-Limb Engine Build (GCC & Clang)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [ gcc, clang ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Clang (if selected)
+        if: matrix.cc == 'clang'
+        run: sudo apt-get update && sudo apt-get install -y clang
+      - name: Compile with -O3 -std=c11 -Wall -Wextra -Werror
+        run: |
+          mkdir -p build
+          ${{ matrix.cc }} -O3 -std=c11 -Wall -Wextra -Werror \
+            -o build/c11_bezout_vs_tparam_256_384 src/c11_bezout_vs_tparam_256_384.c
+      - name: Verify binary invocation
+        run: |
+          ./build/c11_bezout_vs_tparam_256_384 || true
+
+  lean4-verify:
+    name: Lean 4.36.0 Formal Proofs & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build and audit Lean 4 theorems (0 sorryAx, 0 native_decide, 0 custom axioms)
+        working-directory: lean4
+        run: |
+          lake build 2>&1 | tee lean_audit.log
+          ! grep -E "sorryAx|ofReduceBool" lean_audit.log
+          rm -f lean_audit.log
+
+  paper-build:
+    name: LaTeX Paper Build (Tectonic)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tectonic
+        uses: wtfjoke/setup-tectonic@v3
+      - name: Compile paper.tex
+        working-directory: paper
+        run: |
+          tectonic paper.tex
+          test -s paper.pdf

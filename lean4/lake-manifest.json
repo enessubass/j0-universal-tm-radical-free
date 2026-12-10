@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "j0_universal_tm_radical_free",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

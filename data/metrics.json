@@ -1,0 +1,387 @@
+{
+  "front": "ref2_c11_bezout_vs_tparam_and_t4_fast",
+  "elapsed_total_sec": 234.8,
+  "section1_c11_bezout_vs_tparam_race": {
+    "total_targets_verified": 800,
+    "total_planted_recovered": 400,
+    "curves": [
+      {
+        "id": "G2_64bit",
+        "name": "64-bit Sekstik G2 Bukum (1-limb)",
+        "bits": 64,
+        "engine_limbs": 1,
+        "v3_p_minus_1": 1,
+        "n_planted": 100,
+        "n_random": 100,
+        "n_total": 200,
+        "planted_recovered": 100,
+        "random_hits": 46,
+        "c11_engines_exact_root_and_point_matches": 200,
+        "c11_vs_sage_exact_matches": 200,
+        "planted_set": {
+          "us_bezout_total": 92.23,
+          "us_tparam_total": 81.96,
+          "speedup_total": 1.125,
+          "us_bezout_res": 2.981,
+          "us_tparam_res": 2.325,
+          "speedup_res": 1.28,
+          "us_bezout_cz": 67.38,
+          "us_tparam_cz": 97.26,
+          "us_bezout_rec": 19.95,
+          "us_tparam_rec": 13.78,
+          "speedup_rec_stage": 1.45
+        },
+        "random_set": {
+          "us_bezout_total": 49.95,
+          "us_tparam_total": 52.1,
+          "speedup_total": 0.959,
+          "us_bezout_res": 3.058,
+          "us_tparam_res": 2.321,
+          "speedup_res": 1.32,
+          "us_bezout_cz": 76.28,
+          "us_tparam_cz": 70.95,
+          "us_bezout_rec": 12.7,
+          "us_tparam_rec": 6.08,
+          "speedup_rec_stage": 2.09
+        },
+        "combined_200": {
+          "us_bezout_total": 71.09,
+          "us_tparam_total": 67.03,
+          "speedup_total": 1.061,
+          "us_bezout_res": 3.02,
+          "us_tparam_res": 2.323,
+          "speedup_res": 1.3,
+          "us_bezout_cz": 71.83,
+          "us_tparam_cz": 84.1,
+          "us_bezout_rec": 16.32,
+          "us_tparam_rec": 9.93,
+          "speedup_rec_stage": 1.64
+        },
+        "isolated_x_recovery_microbench": {
+          "n_solution_pairs": 150,
+          "us_radical_free_1inv_0cbrt": 0.9399,
+          "us_cbrt_smart1_frob_norm": 6.491,
+          "us_cbrt_naive2_frob_norm": 13.606,
+          "speedup_rf_vs_cbrt_smart1": 6.9,
+          "speedup_rf_vs_cbrt_naive2": 14.5
+        }
+      },
+      {
+        "id": "G2_128bit",
+        "name": "128-bit Sekstik G2 Bukum (2-limb)",
+        "bits": 128,
+        "engine_limbs": 2,
+        "v3_p_minus_1": 1,
+        "n_planted": 100,
+        "n_random": 100,
+        "n_total": 200,
+        "planted_recovered": 100,
+        "random_hits": 41,
+        "c11_engines_exact_root_and_point_matches": 200,
+        "c11_vs_sage_exact_matches": 200,
+        "planted_set": {
+          "us_bezout_total": 586.86,
+          "us_tparam_total": 462.26,
+          "speedup_total": 1.27,
+          "us_bezout_res": 9.771,
+          "us_tparam_res": 7.268,
+          "speedup_res": 1.34,
+          "us_bezout_cz": 433.13,
+          "us_tparam_cz": 389.63,
+          "us_bezout_rec": 33.99,
+          "us_tparam_rec": 17.05,
+          "speedup_rec_stage": 1.99
+        },
+        "random_set": {
+          "us_bezout_total": 286,
+          "us_tparam_total": 214.35,
+          "speedup_total": 1.334,
+          "us_bezout_res": 4.367,
+          "us_tparam_res": 3.508,
+          "speedup_res": 1.24,
+          "us_bezout_cz": 237.82,
+          "us_tparam_cz": 232.12,
+          "us_bezout_rec": 17.89,
+          "us_tparam_rec": 9.01,
+          "speedup_rec_stage": 1.99
+        },
+        "combined_200": {
+          "us_bezout_total": 436.43,
+          "us_tparam_total": 338.3,
+          "speedup_total": 1.29,
+          "us_bezout_res": 7.069,
+          "us_tparam_res": 5.388,
+          "speedup_res": 1.31,
+          "us_bezout_cz": 335.48,
+          "us_tparam_cz": 310.87,
+          "us_bezout_rec": 25.94,
+          "us_tparam_rec": 13.03,
+          "speedup_rec_stage": 1.99
+        },
+        "isolated_x_recovery_microbench": {
+          "n_solution_pairs": 142,
+          "us_radical_free_1inv_0cbrt": 1.6598,
+          "us_cbrt_smart1_frob_norm": 13.576,
+          "us_cbrt_naive2_frob_norm": 27.723,
+          "speedup_rf_vs_cbrt_smart1": 8.2,
+          "speedup_rf_vs_cbrt_naive2": 16.7
+        }
+      },
+      {
+        "id": "BN254_G2",
+        "name": "BN254 G2 (E': y^2 = x^3 + 3/(9+u))",
+        "bits": 254,
+        "engine_limbs": 4,
+        "v3_p_minus_1": 2,
+        "n_planted": 100,
+        "n_random": 100,
+        "n_total": 200,
+        "planted_recovered": 100,
+        "random_hits": 47,
+        "c11_engines_exact_root_and_point_matches": 200,
+        "c11_vs_sage_exact_matches": 200,
+        "planted_set": {
+          "us_bezout_total": 1604.83,
+          "us_tparam_total": 1963.23,
+          "speedup_total": 0.817,
+          "us_bezout_res": 23.313,
+          "us_tparam_res": 14.768,
+          "speedup_res": 1.58,
+          "us_bezout_cz": 1653.94,
+          "us_tparam_cz": 1508.97,
+          "us_bezout_rec": 271.08,
+          "us_tparam_rec": 106.28,
+          "speedup_rec_stage": 2.55
+        },
+        "random_set": {
+          "us_bezout_total": 1317.27,
+          "us_tparam_total": 1226.88,
+          "speedup_total": 1.074,
+          "us_bezout_res": 15.855,
+          "us_tparam_res": 13.261,
+          "speedup_res": 1.2,
+          "us_bezout_cz": 1473.09,
+          "us_tparam_cz": 1335.7,
+          "us_bezout_rec": 116.89,
+          "us_tparam_rec": 52.1,
+          "speedup_rec_stage": 2.24
+        },
+        "combined_200": {
+          "us_bezout_total": 1461.05,
+          "us_tparam_total": 1595.06,
+          "speedup_total": 0.916,
+          "us_bezout_res": 19.584,
+          "us_tparam_res": 14.014,
+          "speedup_res": 1.4,
+          "us_bezout_cz": 1563.52,
+          "us_tparam_cz": 1422.34,
+          "us_bezout_rec": 193.99,
+          "us_tparam_rec": 79.19,
+          "speedup_rec_stage": 2.45
+        },
+        "isolated_x_recovery_microbench": {
+          "n_solution_pairs": 152,
+          "us_radical_free_1inv_0cbrt": 8.843,
+          "us_cbrt_smart1_frob_norm": 86.109,
+          "us_cbrt_naive2_frob_norm": 184.443,
+          "speedup_rf_vs_cbrt_smart1": 9.7,
+          "speedup_rf_vs_cbrt_naive2": 20.9
+        }
+      },
+      {
+        "id": "BLS12_381_G2",
+        "name": "BLS12-381 G2 (E': y^2 = x^3 + 4(1+u))",
+        "bits": 381,
+        "engine_limbs": 6,
+        "v3_p_minus_1": 2,
+        "n_planted": 100,
+        "n_random": 100,
+        "n_total": 200,
+        "planted_recovered": 100,
+        "random_hits": 46,
+        "c11_engines_exact_root_and_point_matches": 200,
+        "c11_vs_sage_exact_matches": 200,
+        "planted_set": {
+          "us_bezout_total": 2543.08,
+          "us_tparam_total": 2190.03,
+          "speedup_total": 1.161,
+          "us_bezout_res": 15.105,
+          "us_tparam_res": 11.758,
+          "speedup_res": 1.28,
+          "us_bezout_cz": 2015.55,
+          "us_tparam_cz": 2032.24,
+          "us_bezout_rec": 280.45,
+          "us_tparam_rec": 117.77,
+          "speedup_rec_stage": 2.38
+        },
+        "random_set": {
+          "us_bezout_total": 3355.87,
+          "us_tparam_total": 3592.31,
+          "speedup_total": 0.934,
+          "us_bezout_res": 33.806,
+          "us_tparam_res": 29.458,
+          "speedup_res": 1.15,
+          "us_bezout_cz": 3205.47,
+          "us_tparam_cz": 2999.84,
+          "us_bezout_rec": 183.46,
+          "us_tparam_rec": 72.5,
+          "speedup_rec_stage": 2.53
+        },
+        "combined_200": {
+          "us_bezout_total": 2949.47,
+          "us_tparam_total": 2891.17,
+          "speedup_total": 1.02,
+          "us_bezout_res": 24.455,
+          "us_tparam_res": 20.608,
+          "speedup_res": 1.19,
+          "us_bezout_cz": 2610.51,
+          "us_tparam_cz": 2516.04,
+          "us_bezout_rec": 231.96,
+          "us_tparam_rec": 95.14,
+          "speedup_rec_stage": 2.44
+        },
+        "isolated_x_recovery_microbench": {
+          "n_solution_pairs": 150,
+          "us_radical_free_1inv_0cbrt": 9.2107,
+          "us_cbrt_smart1_frob_norm": 131.683,
+          "us_cbrt_naive2_frob_norm": 259.636,
+          "speedup_rf_vs_cbrt_smart1": 14.3,
+          "speedup_rf_vs_cbrt_naive2": 28.2
+        }
+      }
+    ]
+  },
+  "section2_j0_universal_family_t4_t5_t6_t7": {
+    "universal_theorem_all_Tm": "E_B: x^3 = y^2 - B uzerinde her x^{3k+r} = Y^k * x^r indirgemesi sayesinde TUM m >= 3 icin y*Q(x) = P(x) kesismesi A(y)*x^2 + M(y)*x - U(y) = 0 kuadratigine iner; dolayisiyla Res_x = A^3*Y^2 + 3*A*M*U*Y + M^3*Y - U^3 ve koksuz apsis x_i = (A^2*Y + M*U)/(A*U + M^2) TUM T_m ailesi (T_3 c T_4 c T_5 c T_6 c T_7 c ...) icin gecerlidir!",
+    "t6_t7_symbolic_verified": true,
+    "general_Tm_table": [
+      {
+        "m": 3,
+        "curve_eq": "y = m*x + t",
+        "deg_P": 1,
+        "deg_Q": 0,
+        "n_params": 2,
+        "fixed_target_free_params": 1,
+        "deg_y_resultant": 3,
+        "fits_universal_quad_cubic": true,
+        "root_free_x_formula": "x = (y - t)/m = x_R*(y - t)/(-y_R - t)"
+      },
+      {
+        "m": 4,
+        "curve_eq": "y = a*x^2 + m*x + t",
+        "deg_P": 2,
+        "deg_Q": 0,
+        "n_params": 3,
+        "fixed_target_free_params": 2,
+        "deg_y_resultant": 4,
+        "fits_universal_quad_cubic": true,
+        "root_free_x_formula": "(a*(y-t)+m^2)*x = a^2*(y^2-B)+m*(y-t)"
+      },
+      {
+        "m": 5,
+        "curve_eq": "y*(x + d) = a*x^2 + m*x + t",
+        "deg_P": 2,
+        "deg_Q": 1,
+        "n_params": 4,
+        "fixed_target_free_params": 3,
+        "deg_y_resultant": 5,
+        "fits_universal_quad_cubic": true,
+        "root_free_x_formula": "(a*(d*y-t)+(m-y)^2)*x = a^2*(y^2-B)+(m-y)*(d*y-t)"
+      },
+      {
+        "m": 6,
+        "curve_eq": "y*(x + d) = c*x^3 + a*x^2 + m*x + t",
+        "deg_P": 3,
+        "deg_Q": 1,
+        "n_params": 5,
+        "fixed_target_free_params": 4,
+        "deg_y_resultant": 6,
+        "fits_universal_quad_cubic": true,
+        "root_free_x_formula": "x^3=Y ile U=d*y-t-c*Y, M=m-y => ayni (a*U+M^2)*x = a^2*Y+M*U!"
+      },
+      {
+        "m": 7,
+        "curve_eq": "y*(x^2 + d1*x + d0) = c*x^3 + a*x^2 + m*x + t",
+        "deg_P": 3,
+        "deg_Q": 2,
+        "n_params": 6,
+        "fixed_target_free_params": 5,
+        "deg_y_resultant": 7,
+        "fits_universal_quad_cubic": true,
+        "root_free_x_formula": "x^3=Y ile A=a-y, M=m-d1*y, U=d0*y-t-c*Y => ayni (A*U+M^2)*x = A^2*Y+M*U!"
+      }
+    ],
+    "real_pairing_g2_benchmarks": [
+      {
+        "curve_id": "BN254_G2",
+        "bits": 254,
+        "T4_parabola": {
+          "n_tuples_verified": 200,
+          "n_points_recovered": 800,
+          "us_radical_free_4inv": 219.21,
+          "us_radical_free_batch_1inv": 201.53,
+          "us_cbrt_frob_norm_4x": 3719.05,
+          "us_cbrt_sage_nth_root_4x": 36370.24,
+          "speedup_rf_4inv_vs_frob_norm": 17,
+          "speedup_rf_batch_vs_frob_norm": 18.5,
+          "speedup_rf_batch_vs_sage_nth_root": 180.5
+        },
+        "T5_rational_curve": {
+          "n_tuples_verified": 200,
+          "n_points_recovered": 1000,
+          "us_radical_free_5inv": 232.28,
+          "us_radical_free_batch_1inv": 271.95,
+          "us_cbrt_frob_norm_5x": 4073.16,
+          "us_cbrt_sage_nth_root_5x": 44177.66,
+          "speedup_rf_5inv_vs_frob_norm": 17.5,
+          "speedup_rf_batch_vs_frob_norm": 15,
+          "speedup_rf_batch_vs_sage_nth_root": 162.5
+        },
+        "T6_cubic_rational_reduction": {
+          "n_tuples_verified": 100,
+          "n_points_recovered": 600,
+          "reduces_to_universal_quad_cubic": true
+        }
+      },
+      {
+        "curve_id": "BLS12_381_G2",
+        "bits": 381,
+        "T4_parabola": {
+          "n_tuples_verified": 200,
+          "n_points_recovered": 800,
+          "us_radical_free_4inv": 291.72,
+          "us_radical_free_batch_1inv": 206.37,
+          "us_cbrt_frob_norm_4x": 5050.58,
+          "us_cbrt_sage_nth_root_4x": 22378.77,
+          "speedup_rf_4inv_vs_frob_norm": 17.3,
+          "speedup_rf_batch_vs_frob_norm": 24.5,
+          "speedup_rf_batch_vs_sage_nth_root": 108.4
+        },
+        "T5_rational_curve": {
+          "n_tuples_verified": 200,
+          "n_points_recovered": 1000,
+          "us_radical_free_5inv": 288.57,
+          "us_radical_free_batch_1inv": 206.15,
+          "us_cbrt_frob_norm_5x": 5269.2,
+          "us_cbrt_sage_nth_root_5x": 26848.58,
+          "speedup_rf_5inv_vs_frob_norm": 18.3,
+          "speedup_rf_batch_vs_frob_norm": 25.6,
+          "speedup_rf_batch_vs_sage_nth_root": 130.2
+        },
+        "T6_cubic_rational_reduction": {
+          "n_tuples_verified": 100,
+          "n_points_recovered": 600,
+          "reduces_to_universal_quad_cubic": true
+        }
+      }
+    ],
+    "honest_threat_model": {
+      "bn254_bls12_381_security_broken": false,
+      "m3_index_calculus_complexity_fq2": "O(q) — BN254 (q ~ 2^254) ve BLS12-381 (q ~ 2^381) icin Pollard rho'dan O(sqrt(r)) ~ O(2^127..2^128) bile asimptotik olarak cok daha yavastir; bu egrilerin guvenligini KIRMAZ.",
+      "true_contributions": [
+        "(i) j=0 cebirsel geometrisinde x^3 = y^2 - B halka indirgemesi sayesinde TUM T_m (m >= 3) ailesinin tek bir Evrensel Kuadratik-Kubik Bileske ve sifir-kup-koklu (koksuz) apsis kurtarma formulune indirgenmesi;",
+        "(ii) Kucuk/orta q esleme bukumlerinde ve genel j=0 F_{q^2} toplama polinomu deneylerinde, ayni C11 Montgomery cekirdegi icinde C11_Bezout_SymY3 baseline'ini dahi gecen en hizli saf C11 cozucu."
+      ]
+    }
+  }
+}

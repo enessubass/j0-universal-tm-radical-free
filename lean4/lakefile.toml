@@ -1,0 +1,15 @@
+name = "j0_universal_tm_radical_free"
+version = "1.0.0"
+defaultTargets = ["T3RationalParam", "ParabolaT4AndPairing", "BezoutVsTParam", "AuditAxioms"]
+
+[[lean_lib]]
+name = "T3RationalParam"
+
+[[lean_lib]]
+name = "ParabolaT4AndPairing"
+
+[[lean_lib]]
+name = "BezoutVsTParam"
+
+[[lean_lib]]
+name = "AuditAxioms"

@@ -1,0 +1,228 @@
+{
+  "front": "orig2_j0_parabola_t4_and_pairing_t3",
+  "elapsed_total_sec": 70.11,
+  "section1_parabola_t4_yonly_t5": {
+    "universal_theorem": "Res_x(x^3 - Y, a*x^2 + M*x - U) = a^3*Y^2 + 3*a*M*U*Y + M^3*Y - U^3; (a*U + M^2)*x = a^2*Y + M*U",
+    "t4_parabola_closed_form": {
+      "leading_coeff": "a^3",
+      "e1": "(1 - 3*a*m) / a^3",
+      "e2": "(m^3 - 3*a*m*t + 3*t - 2*a^3*B) / a^3",
+      "e3": "3*(a*m*B + t^2) / a^3",
+      "e4": "(a^3*B^2 - m^3*B + 3*a*m*t*B + t^3) / a^3",
+      "vieta_x_prod": "a^2 * x1*x2*x3*x4 = t^2 - B",
+      "root_free_x": "x_i = (a^2*(y_i^2 - B) + m*(y_i - t)) / (a*(y_i - t) + m^2)",
+      "y_only_3pt_group_law": "y(P1 + P2 + P3) = y1 + y2 + y3 - (1 - 3*a*m) / a^3",
+      "degenerate_a0_limit_is_T3": true
+    },
+    "t4_live_verified_1000": 1000,
+    "yonly_3pt_verified_1000": 1000,
+    "am_2param_verified_500": 500,
+    "t4_symbolic_vanishing_verified": true,
+    "t5_rational_curve": {
+      "equation": "y*(x + d) = a*x^2 + m*x + t",
+      "leading_coeff_y5": -1,
+      "e1": "a^3 - 3*a*d + 3*m",
+      "e2": "d^3 + 3*m^2 - 3*a*m*d - 3*a*t - B",
+      "e3": "-2*a^3*B + m^3 - 3*a*m*t + 3*t*d^2 + 3*a*d*B - 3*m*B",
+      "e4": "3*a*m*d*B + 3*t^2*d - 3*m^2*B + 3*a*t*B",
+      "e5": "a^3*B^2 - m^3*B + 3*a*m*t*B + t^3",
+      "vieta_x_prod": "x1*x2*x3*x4*x5 = t^2 - B*d^2",
+      "root_free_x": "x_i = (a^2*(y_i^2 - B) + (m - y_i)*(d*y_i - t)) / (a*(d*y_i - t) + (m - y_i)^2)",
+      "live_verified_500": 500
+    },
+    "general_Tn_family": "E_B: x^3 = y^2 - B ile y*Q(x) = P(x) kesisimi: T_{2k} (deg Q=k-2, deg P=k, 2k-1 param), T_{2k+1} (deg Q=k-1, deg P=k, 2k param); Res_x ile kapali rasyonel e_1..e_n ve Oklid ile koksuz x_i kurtarma!",
+    "fq3_kill_switch": {
+      "verdict": "3D->3D birasyonel esleme vdim=729=3^6 duvarini kirmaz; ancak denklem derecesini 9->3/4'e, max GB derecesini 25->13'e dusurur ve x_i kurtarmayi 0 kupkokle tamamen koksuz yapar.",
+      "records": [
+        {
+          "q": 103,
+          "SymY4_CI": {
+            "nv": 3,
+            "degs": [
+              9,
+              9,
+              9
+            ],
+            "vdim": 729,
+            "max_gb_deg": 25,
+            "drl_ms": 68.69,
+            "fglm_ms": 2958.01,
+            "total_ms": 3026.7
+          },
+          "Parabola_am_uv": {
+            "nv": 6,
+            "degs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "vdim": 729,
+            "max_gb_deg": 13,
+            "drl_ms": 2892.98,
+            "fglm_ms": 3520.73,
+            "total_ms": 6413.7,
+            "birational_vdim_invariant": true,
+            "x_recovery_cube_roots": 0
+          }
+        },
+        {
+          "q": 277,
+          "SymY4_CI": {
+            "nv": 3,
+            "degs": [
+              9,
+              9,
+              9
+            ],
+            "vdim": 729,
+            "max_gb_deg": 25,
+            "drl_ms": 61.78,
+            "fglm_ms": 3116.6,
+            "total_ms": 3178.39
+          },
+          "Parabola_am_uv": {
+            "nv": 6,
+            "degs": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "vdim": 729,
+            "max_gb_deg": 13,
+            "drl_ms": 3563.99,
+            "fglm_ms": 3665.97,
+            "total_ms": 7229.97,
+            "birational_vdim_invariant": true,
+            "x_recovery_cube_roots": 0
+          }
+        }
+      ]
+    }
+  },
+  "section2_real_pairing_g2_c11": {
+    "singular_fglm_bigp_limitation": "Singular fglm p > 2^29 asallarinda 'not implemented for rings with rings as coeffients' hatasi verir; bu nedenle gercek 64..381-bit asallarda lex Grobner kullanilmistir.",
+    "curves": [
+      {
+        "id": "G2_64bit",
+        "name": "64-bit Sekstik G2 Bukum (1-limb)",
+        "bits": 64,
+        "p_hex": "0x800000000012d6df",
+        "engine_limbs": 1,
+        "p_mod4": 3,
+        "p_mod3": 1,
+        "n_planted": 50,
+        "planted_recovered": 50,
+        "n_random": 50,
+        "random_hits": 20,
+        "c11_vs_sage_exact_matches": 100,
+        "c11_vs_singular_exact_matches": 20,
+        "us_c11_planted": 24.85,
+        "us_c11_random": 22.03,
+        "us_c11_combined_avg": 23.44,
+        "ms_c11_planted": 0.0248,
+        "ms_c11_random": 0.022,
+        "ms_c11_combined_avg": 0.0234,
+        "ms_sage_tparam_avg": 0.913,
+        "ms_singular_symy3_lex": 112.83,
+        "speedup_c11_vs_singular_random": 5121.3,
+        "speedup_c11_vs_singular_avg": 4813.5,
+        "speedup_c11_vs_sage_tparam": 39
+      },
+      {
+        "id": "G2_128bit",
+        "name": "128-bit Sekstik G2 Bukum (2-limb)",
+        "bits": 128,
+        "p_hex": "0x8000000000000000000000003ade6a4b",
+        "engine_limbs": 2,
+        "p_mod4": 3,
+        "p_mod3": 1,
+        "n_planted": 50,
+        "planted_recovered": 50,
+        "n_random": 50,
+        "random_hits": 13,
+        "c11_vs_sage_exact_matches": 100,
+        "c11_vs_singular_exact_matches": 20,
+        "us_c11_planted": 166.19,
+        "us_c11_random": 151.56,
+        "us_c11_combined_avg": 158.87,
+        "ms_c11_planted": 0.1662,
+        "ms_c11_random": 0.1516,
+        "ms_c11_combined_avg": 0.1589,
+        "ms_sage_tparam_avg": 6.011,
+        "ms_singular_symy3_lex": 114.72,
+        "speedup_c11_vs_singular_random": 756.9,
+        "speedup_c11_vs_singular_avg": 722.1,
+        "speedup_c11_vs_sage_tparam": 37.8
+      },
+      {
+        "id": "BN254_G2",
+        "name": "BN254 G2 (E': y^2 = x^3 + 3/(9+u))",
+        "bits": 254,
+        "p_hex": "0x30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47",
+        "engine_limbs": 4,
+        "p_mod4": 3,
+        "p_mod3": 1,
+        "n_planted": 50,
+        "planted_recovered": 50,
+        "n_random": 50,
+        "random_hits": 17,
+        "c11_vs_sage_exact_matches": 100,
+        "c11_vs_singular_exact_matches": 20,
+        "us_c11_planted": 777.19,
+        "us_c11_random": 614.8,
+        "us_c11_combined_avg": 695.99,
+        "ms_c11_planted": 0.7772,
+        "ms_c11_random": 0.6148,
+        "ms_c11_combined_avg": 0.696,
+        "ms_sage_tparam_avg": 35.318,
+        "ms_singular_symy3_lex": 186.69,
+        "speedup_c11_vs_singular_random": 303.7,
+        "speedup_c11_vs_singular_avg": 268.2,
+        "speedup_c11_vs_sage_tparam": 50.7
+      },
+      {
+        "id": "BLS12_381_G2",
+        "name": "BLS12-381 G2 (E': y^2 = x^3 + 4(1+u))",
+        "bits": 381,
+        "p_hex": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+        "engine_limbs": 6,
+        "p_mod4": 3,
+        "p_mod3": 1,
+        "n_planted": 50,
+        "planted_recovered": 50,
+        "n_random": 50,
+        "random_hits": 17,
+        "c11_vs_sage_exact_matches": 100,
+        "c11_vs_singular_exact_matches": 20,
+        "us_c11_planted": 2157.48,
+        "us_c11_random": 1949.9,
+        "us_c11_combined_avg": 2053.69,
+        "ms_c11_planted": 2.1575,
+        "ms_c11_random": 1.9499,
+        "ms_c11_combined_avg": 2.0537,
+        "ms_sage_tparam_avg": 186.04,
+        "ms_singular_symy3_lex": 445.99,
+        "speedup_c11_vs_singular_random": 228.7,
+        "speedup_c11_vs_singular_avg": 217.2,
+        "speedup_c11_vs_sage_tparam": 90.6
+      }
+    ]
+  },
+  "section3_lean4_formal_verification": {
+    "lean_version": "4.36.0",
+    "mathlib_used": false,
+    "public_theorems": 26,
+    "sorry_count": 0,
+    "admit_count": 0,
+    "native_decide_count": 0,
+    "custom_axioms": 0,
+    "rfl_zero_axiom_certificates": 6,
+    "lake_build_status": "Build completed successfully (7 jobs)"
+  }
+}

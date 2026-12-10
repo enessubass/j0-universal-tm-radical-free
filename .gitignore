@@ -1,0 +1,13 @@
+build/
+*.sage.py
+__pycache__/
+*.pyc
+.DS_Store
+lean4/.lake/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+_tmp_race_*.tsv
