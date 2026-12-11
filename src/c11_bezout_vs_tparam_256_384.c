@@ -1645,12 +1645,12 @@ typedef struct {
     ctx_init_##SFX(&ctx, rows[0].q, rows[0].delta);                                             \
     for (size_t i = 0; i < n_rows; i++) {                                                       \
         Fe_##SFX t;                                                                             \
-        for (int k = 0; k < N; k++) t.v[k] = rows[i].bp0[k]; Bp_arr[i].c0 = fp_to_mont_##SFX(t, &ctx); \
-        for (int k = 0; k < N; k++) t.v[k] = rows[i].bp1[k]; Bp_arr[i].c1 = fp_to_mont_##SFX(t, &ctx); \
-        for (int k = 0; k < N; k++) t.v[k] = rows[i].xr0[k]; xR_arr[i].c0 = fp_to_mont_##SFX(t, &ctx); \
-        for (int k = 0; k < N; k++) t.v[k] = rows[i].xr1[k]; xR_arr[i].c1 = fp_to_mont_##SFX(t, &ctx); \
-        for (int k = 0; k < N; k++) t.v[k] = rows[i].yr0[k]; yR_arr[i].c0 = fp_to_mont_##SFX(t, &ctx); \
-        for (int k = 0; k < N; k++) t.v[k] = rows[i].yr1[k]; yR_arr[i].c1 = fp_to_mont_##SFX(t, &ctx); \
+        for (int k = 0; k < N; k++) { t.v[k] = rows[i].bp0[k]; } Bp_arr[i].c0 = fp_to_mont_##SFX(t, &ctx); \
+        for (int k = 0; k < N; k++) { t.v[k] = rows[i].bp1[k]; } Bp_arr[i].c1 = fp_to_mont_##SFX(t, &ctx); \
+        for (int k = 0; k < N; k++) { t.v[k] = rows[i].xr0[k]; } xR_arr[i].c0 = fp_to_mont_##SFX(t, &ctx); \
+        for (int k = 0; k < N; k++) { t.v[k] = rows[i].xr1[k]; } xR_arr[i].c1 = fp_to_mont_##SFX(t, &ctx); \
+        for (int k = 0; k < N; k++) { t.v[k] = rows[i].yr0[k]; } yR_arr[i].c0 = fp_to_mont_##SFX(t, &ctx); \
+        for (int k = 0; k < N; k++) { t.v[k] = rows[i].yr1[k]; } yR_arr[i].c1 = fp_to_mont_##SFX(t, &ctx); \
     }                                                                                           \
                                                                                                 \
     /* 1) Dogrulama + %100 birebir kok & nokta eslesmesi + x_i mikro-benchmark ornekleri */     \
