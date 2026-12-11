@@ -57,6 +57,7 @@
 
 \author{Enes Subas\\
   \small Independent Cryptography Researcher\\
+  \small\texttt{enessubass@gmail.com}\\
   \small\url{https://github.com/enessubass/j0-universal-tm-radical-free}}
 
 \date{\today}
@@ -254,6 +255,9 @@ Expanding $-T_3^{(B')}(s - y_R, p_{\mathrm{prod}} - y_R s, -y_R p_{\mathrm{prod}
 \end{align}
 Because the leading coefficient of $p_{\mathrm{prod}}^3$ is $+1 \in \Fq$, taking real and imaginary parts yields a monic cubic $H_0(p_{\mathrm{prod}}, s)$ and a quadratic $H_1(p_{\mathrm{prod}}, s)$, whose symmetric $3\times 3$ Bézout resultant $R_{\mathrm{SymY}}(s) \in \Fq[s]$ also has degree~$9$. Moreover, \eqref{eq:t3-sp} implies $T_3^{(B')} = 0$, and conversely every chord solution of $T_3^{(B')} = 0$ satisfies \eqref{eq:t3-sp} (\texttt{Lean~4}: \texttt{tparam\_implies\_symy3\_vanishes}, \texttt{symy3\_chord\_implies\_tparam}, \texttt{symy3\_neg\_T3\_p\_expansion\_exact}).
 \end{proposition}
+\begin{proof}
+Substituting $e_1 = s - y_R$, $e_2 = p_{\mathrm{prod}} - y_R s$, and $e_3 = -y_R p_{\mathrm{prod}}$ into $T_3^{(B')}(e_1, e_2, e_3) = (e_1^3 - 3 e_1 e_2 + 3 e_3)^2 + \dots$ and collecting powers of $p_{\mathrm{prod}}$ over $\Z[B', y_R, s][p_{\mathrm{prod}}]$ yields~\eqref{eq:symy3-expand} identically (every term of degree $3$ in $p_{\mathrm{prod}}$ collapses to $-p_{\mathrm{prod}}^3$, so $-T_3^{(B')}$ is monic in $p_{\mathrm{prod}}$ with leading coefficient $1 \in \Fq$). Separating real ($\Fq$) and imaginary ($\Fq\cdot u$) components of $-T_3^{(B')} = 0$ over $\mathbb{F}_{q^2} = \Fq[u]/(u^2 - \eta)$ therefore cancels the $p_{\mathrm{prod}}^3$ term in the imaginary part, producing a monic cubic $H_0(p_{\mathrm{prod}}, s)$ and a quadratic $H_1(p_{\mathrm{prod}}, s)$ of degrees $(3,3)$ and $(2,3)$ in $(p_{\mathrm{prod}}, s)$. By B\'ezout's resultant formula, $\det \mathcal{B}(H_0, H_1) \in \Fq[s]$ has degree at most $3\cdot 3 = 9$. For equivalence of solution sets, substituting the chord parameterization~\eqref{eq:t3-sp} into~\eqref{eq:symy3-expand} annihilates $-T_3^{(B')}$ identically in $\Z[B', y_R, t, m]$; conversely, any collinear triple $(P_1, P_2, -R)$ with $y_1, y_2, -y_R$ solving $T_3^{(B')} = 0$ lies on a unique line $y = m x + t$ (passing through $-R = (x_R, -y_R)$), which enforces $t = -y_R - m x_R$ and recovers~\eqref{eq:t3-sp} via Vieta's relations on $(m x + t)^2 = x^3 + B'$.
+\end{proof}
 
 \Cref{prop:equiv} guarantees that \BezoutEngine{} and \TParamEngine{} solve the \emph{exact same} algebraic problem with the \emph{exact same} degree-$9$ resultant degree, setting up a completely fair C11-vs-C11 benchmark in \Cref{sec:benchmarks}.
 
