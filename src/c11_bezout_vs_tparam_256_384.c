@@ -1351,7 +1351,7 @@ static int bezout_recover_from_roots_##SFX(const BezoutState_##SFX *st,         
             if (!fp_sqrt_##SFX(disc, ctx, &sq)) continue;                                       \
             Fe_##SFX y1 = fp_mul_##SFX(fp_add_##SFX(sv, sq, ctx), ctx->inv2_m, ctx);            \
             Fe_##SFX y2 = fp_mul_##SFX(fp_sub_##SFX(sv, sq, ctx), ctx->inv2_m, ctx);            \
-            Fq2_##SFX x1, x2;                                                                   \
+            Fq2_##SFX x1 = {0}, x2 = {0};                                                                   \
             if (!recover_x_cbrt_smart1_##SFX(y1, y2, xR, yR, Bp, ctx, &x1, &x2)) continue;      \
             if (!verify_sum_##SFX(x1, y1, x2, y2, xR, yR, Bp, ctx)) continue;                   \
             Fq2_##SFX t_dummy = {fe_zero_##SFX(), fe_zero_##SFX()};                             \
@@ -1474,7 +1474,7 @@ static void tparam_try_add_##SFX(Fe_##SFX t0, Fe_##SFX t1, Fe_##SFX s,          
     Fe_##SFX y1 = fp_mul_##SFX(fp_add_##SFX(s, sq, ctx), ctx->inv2_m, ctx);                     \
     Fe_##SFX y2 = fp_mul_##SFX(fp_sub_##SFX(s, sq, ctx), ctx->inv2_m, ctx);                     \
     Fq2_##SFX t_ext = {t0, t1};                                                                 \
-    Fq2_##SFX x1, x2;                                                                           \
+    Fq2_##SFX x1 = {0}, x2 = {0};                                                                           \
     if (!recover_x_radical_free_##SFX(y1, y2, t_ext, xR, yR, ctx, &x1, &x2)) return;            \
     if (!verify_sum_##SFX(x1, y1, x2, y2, xR, yR, Bp, ctx)) return;                             \
     push_sol_pair_##SFX(y1, x1, y2, x2, t_ext, ctx, sols, n_sols, max_sols);                    \
@@ -1797,7 +1797,7 @@ typedef struct {
             for (int m = 0; m < rf_mult; m++) {                                                 \
                 for (int k = 0; k < n_xrec; k++) {                                              \
                     size_t idx = xrec_idx[k];                                                   \
-                    Fq2_##SFX x1, x2;                                                           \
+                    Fq2_##SFX x1 = {0}, x2 = {0};                                                           \
                     int ok = recover_x_radical_free_##SFX(xrec_sols[k].y_lo_m, xrec_sols[k].y_hi_m, \
                                                           xrec_sols[k].t_m, xR_arr[idx], yR_arr[idx], &ctx, &x1, &x2); \
                     rep.sink += (u64)ok ^ x1.c0.v[0] ^ x2.c0.v[0];                              \
@@ -1806,7 +1806,7 @@ typedef struct {
             double t1 = now_sec();                                                              \
             for (int k = 0; k < n_xrec; k++) {                                                  \
                 size_t idx = xrec_idx[k];                                                       \
-                Fq2_##SFX x1, x2;                                                               \
+                Fq2_##SFX x1 = {0}, x2 = {0};                                                               \
                 int ok = recover_x_cbrt_smart1_##SFX(xrec_sols[k].y_lo_m, xrec_sols[k].y_hi_m,  \
                                                      xR_arr[idx], yR_arr[idx], Bp_arr[idx], &ctx, &x1, &x2); \
                 rep.sink += (u64)ok ^ x1.c0.v[0] ^ x2.c0.v[0];                                  \
@@ -1814,7 +1814,7 @@ typedef struct {
             double t2 = now_sec();                                                              \
             for (int k = 0; k < n_xrec; k++) {                                                  \
                 size_t idx = xrec_idx[k];                                                       \
-                Fq2_##SFX x1, x2;                                                               \
+                Fq2_##SFX x1 = {0}, x2 = {0};                                                               \
                 int ok = recover_x_cbrt_naive2_##SFX(xrec_sols[k].y_lo_m, xrec_sols[k].y_hi_m,  \
                                                      xR_arr[idx], yR_arr[idx], Bp_arr[idx], &ctx, &x1, &x2); \
                 rep.sink += (u64)ok ^ x1.c0.v[0] ^ x2.c0.v[0];                                  \
