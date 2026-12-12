@@ -15,7 +15,7 @@
 #          koksuz x_i kurtarma vs F_{q^2} kup-kok hizlanma + genel T_m ailesi analizi
 #
 # Calistirma (.sage.py temizleyerek!):
-#   "/Users/roottoor/.local/bin/sage" t4_radical_free_and_families.sage && rm -f t4_radical_free_and_families.sage.py
+#   sage t4_radical_free_and_families.sage && rm -f t4_radical_free_and_families.sage.py
 # ==============================================================================
 
 import hashlib
