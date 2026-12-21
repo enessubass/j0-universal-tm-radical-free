@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, proofs, or paper, please cite it as below."
+title: "Universal All-m j=0 Radical-Free Elimination on BN254 and BLS12-381 with C11 Benchmarks and Lean 4 Formal Proofs"
+authors:
+  - family-names: "Subas"
+    given-names: "Enes"
+    orcid: "https://orcid.org/0009-0002-0360-1517"
+date-released: "2026-12-12"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/enessubass/j0-universal-tm-radical-free"
